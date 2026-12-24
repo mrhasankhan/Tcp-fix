@@ -1,0 +1,6 @@
+flask
+gunicorn
+requests
+httpx
+pycryptodome
+protobuf-decoder

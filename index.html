@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="bn"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><title>ERRO Panel</title>
+<style>
+:root{--bg:#eef1f6;--card:#fff;--ink:#14213d;--line:#c5cddc;--go:#e4572e;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--bg:#101828;--card:#1b2740;--ink:#eef1f6;--line:#3a496b}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px system-ui,sans-serif;padding:20px}
+main{max-width:420px;margin:auto}
+h1{font-size:44px;margin:8px 0 20px;border-bottom:6px solid var(--go)}
+label{display:block;margin:14px 0 4px;font-weight:600}
+input,button{width:100%;padding:13px;font:inherit;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+button{margin-top:10px;font-weight:700;cursor:pointer}
+button.main{background:var(--go);border-color:var(--go);color:#fff}
+button:disabled{opacity:.5}
+h2{font-size:20px;margin:28px 0 0}
+#out{margin-top:16px;min-height:24px;font-weight:600}
+</style></head><body><main>
+<h1>ERRO Panel</h1>
+<label for="key">Site key</label><input id="key" type="password">
+<label for="uid">Bot UID</label><input id="uid" inputmode="numeric">
+<label for="password">Bot password</label><input id="password" type="password">
+<h2>Guild</h2>
+<label for="guild">Guild ID</label><input id="guild" inputmode="numeric">
+<button class="main" data-a="join" data-t="guild">Guild join request</button>
+<h2>Friend</h2>
+<label for="friend">Player UID</label><input id="friend" inputmode="numeric">
+<button class="main" data-a="add" data-t="friend">Friend add</button>
+<button data-a="remove" data-t="friend">Friend remove</button>
+<p id="out" role="status"></p>
+</main><script>
+const $=id=>document.getElementById(id), buttons=document.querySelectorAll('button');
+buttons.forEach(b=>b.onclick=async()=>{
+  buttons.forEach(x=>x.disabled=true); $('out').textContent='Cholche...';
+  try{
+    const r=await fetch('/api/'+b.dataset.a,{method:'POST',headers:{'Content-Type':'application/json'},
+      body:JSON.stringify({key:$('key').value,uid:$('uid').value,password:$('password').value,target:$(b.dataset.t).value})});
+    const j=await r.json(); $('out').textContent=(j.ok?'✅ ':'❌ ')+j.message;
+  }catch(e){$('out').textContent='❌ Server theke uttor asheni';}
+  buttons.forEach(x=>x.disabled=false);
+});
+</script></body></html>
